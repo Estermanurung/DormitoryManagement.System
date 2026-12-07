@@ -1,0 +1,109 @@
+﻿
+@model IEnumerable<FP_DormitoryManagement.System.Models.Payment>
+
+@{
+    ViewData["Title"] = "Payment Management";
+    var total = Model.Sum(p => p.Amount);
+    var paid = Model.Where(p => p.PaymentStatus == "Paid").Sum(p => p.Amount);
+    var pending = Model.Count(p => p.PaymentStatus == "Pending");
+}
+
+<div class="payment-page">
+    <div class="payment-header">
+        <div>
+            <h2>Payment Management</h2>
+            <p>Manage resident payments and transactions</p>
+        </div>
+        <a asp-action="Create" class="btn-payment">
+            + Add New Payment
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <div class="payment-summary">
+        <div class="summary-card">
+            <span>Total Payments</span>
+            <h3>@Model.Count()</h3>
+        </div>
+        <div class="summary-card">
+            <span>Total Amount</span>
+            <h3>Rp @total.ToString("N0")</h3>
+        </div>
+        <div class="summary-card">
+            <span>Paid Amount</span>
+            <h3>Rp @paid.ToString("N0")</h3>
+        </div>
+        <div class="summary-card">
+            <span>Pending Payments</span>
+            <h3>@pending</h3>
+        </div>
+    </div>
+
+    <div class="payment-table-card">
+        <h4>Payment Records</h4>
+
+        <div class="table-responsive">
+            <table class="table payment-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Resident</th>
+                        <th>Payment Type</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>#@item.PaymentId</td>
+                            <td>@item.Resident?.FullName</td>
+                            <td>@item.PaymentType?.TypeName</td>
+                            <td>@item.PaymentDate.ToString("dd MMM yyyy")</td>
+                            <td>Rp @item.Amount.ToString("N0")</td>
+                            <td>@item.PaymentMethod</td>
+                            <td>
+                                <span class="payment-status">
+                                    @(item.PaymentStatus ?? "Pending")
+                                </span>
+                            </td>
+                            <td>
+                                <div class="payment-actions">
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.PaymentId"
+                                       class="action-view">View</a>
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.PaymentId"
+                                       class="action-edit">Edit</a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.PaymentId"
+                                       class="action-delete">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center">
+                                No payment records found.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,163 @@
+@model IEnumerable<FP_DormitoryManagement.System.Models.Resident>
+
+@{
+    ViewData["Title"] = "Residents";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>Residents Management</h1>
+            <p class="text-muted">Manage dormitory residents and their information.</p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-green">
+            + Add New Resident
+        </a>
+    </div>
+   
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form asp-action="Index" method="get">
+            <div class="row g-2">
+                <div class="col-md-10">
+                    <input type="text"
+                           name="searchTerm"
+                           value="@ViewBag.SearchTerm"
+                           class="form-control"
+                           placeholder="Search by name, student ID, email, or phone number..." />
+                </div>
+
+                <div class="col-md-2 d-flex gap-2">
+                    <button type="submit" class="btn btn-green w-100">
+                        <i class="bi bi-search"></i> Search
+                    </button>
+
+                    <a asp-action="Index" class="btn btn-secondary">
+                        Reset
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead style="background-color: #17694a; color: white;">
+                        <tr>
+                            <th>No.</th>
+                            <th>Full Name</th>
+                            <th>Student ID</th>
+                            <th>Gender</th>
+                            <th>Phone Number</th>
+                            <th>Email</th>
+                            <th>Address</th>
+                            <th>Join Date</th>
+                            <th>Status</th>
+                            <th>Complaints</th>
+                            <th>Payments</th>
+                            <th>Room Assignments</th>
+                            <th>Visitors</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @{
+                            int no = 1;
+                        }
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@no</td>
+                                <td>@item.FullName</td>
+                                <td>@item.StudentId</td>
+                                <td>@item.Gender</td>
+                                <td>@item.PhoneNumber</td>
+                                <td>@item.Email</td>
+                                <td>@item.Address</td>
+                                <td>@item.JoinDate.ToString("dd-MM-yyyy")</td>
+
+                                <td>
+                                    @if (item.Status == "Active")
+                                    {
+                                        <span class="badge bg-success">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">@item.Status</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-warning text-dark">
+                                        @(item.Complaints?.Count ?? 0)
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-info text-dark">
+                                        @(item.Payments?.Count ?? 0)
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-primary">
+                                        @(item.Roomassignments?.Count ?? 0)
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-secondary">
+                                        @(item.Visitors?.Count ?? 0)
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <div class="d-flex gap-1">
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.ResidentId"
+                                           class="btn btn-sm btn-green">
+                                            Edit
+                                        </a>
+
+                                        <a asp-action="Details"
+                                           asp-route-id="@item.ResidentId"
+                                           class="btn btn-sm btn-green-light">
+                                            Details
+                                        </a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-id="@item.ResidentId"
+                                           class="btn btn-sm btn-danger">
+                                            Delete
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            no++;
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info mt-3">
+                    No resident records found. Please add a new resident.
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

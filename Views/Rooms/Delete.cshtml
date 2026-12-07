@@ -1,0 +1,63 @@
+﻿
+@model FP_DormitoryManagement.System.Models.Room
+
+@{
+    ViewData["Title"] = "Delete Room";
+}
+
+<div class="room-form-page">
+    <div class="room-form-card">
+        <div class="room-form-heading">
+            <span class="section-label">ROOM MANAGEMENT</span>
+            <h1>Delete Room</h1>
+            <p>Apakah kamu yakin ingin menghapus kamar ini?</p>
+        </div>
+
+        <div class="room-delete-warning">
+            <span>⚠️</span>
+            <p>
+                Perhatian! Data kamar yang dihapus tidak dapat
+                dikembalikan. Pastikan kamar ini tidak sedang
+                digunakan oleh penghuni.
+            </p>
+        </div>
+
+        <div class="room-detail-list">
+            <div class="room-detail-item">
+                <span>Room Number</span>
+                <strong>@Model.RoomNumber</strong>
+            </div>
+
+            <div class="room-detail-item">
+                <span>Room Type</span>
+                <strong>@Model.RoomType?.TypeName</strong>
+            </div>
+
+            <div class="room-detail-item">
+                <span>Floor</span>
+                <strong>@Model.Floor</strong>
+            </div>
+
+            <div class="room-detail-item">
+                <span>Status</span>
+                <strong>@(Model.Status ?? "Not Set")</strong>
+            </div>
+        </div>
+
+        <form asp-action="Delete" asp-route-id="@Model.RoomId" method="post">
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="room-form-actions">
+                <button type="submit" class="room-delete-btn">
+                    Yes, Delete Room
+                </button>
+
+                <a asp-action="Index" class="room-cancel-btn">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

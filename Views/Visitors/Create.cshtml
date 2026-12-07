@@ -1,0 +1,97 @@
+﻿
+@model FP_DormitoryManagement.System.Models.Visitor
+
+@{
+    ViewData["Title"] = "Add Visitor";
+}
+
+<div class="payment-form-container">
+    <h2>Add New Visitor</h2>
+    <p>Enter visitor information below.</p>
+
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="payment-form-grid">
+
+            <div class="form-group">
+                <label>Resident</label>
+                <select asp-for="ResidentId"
+                        asp-items="ViewBag.ResidentId"
+                        class="form-control">
+                    <option value="">-- Select Resident --</option>
+                </select>
+                <span asp-validation-for="ResidentId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Visitor Name</label>
+                <input asp-for="VisitorsName"
+                       class="form-control"
+                       placeholder="Enter visitor name" />
+                <span asp-validation-for="VisitorsName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Relationship</label>
+                <input asp-for="Relationship"
+                       class="form-control"
+                       placeholder="Family, Friend, etc." />
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input asp-for="PhoneNumber"
+                       class="form-control"
+                       placeholder="Enter phone number" />
+            </div>
+
+            <div class="form-group">
+                <label>Visit Date</label>
+                <input asp-for="VisitDate"
+                       type="date"
+                       class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label>Check In Time</label>
+                <input asp-for="CheckInTime"
+                       type="time"
+                       class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label>Check Out Time</label>
+                <input asp-for="CheckOutTime"
+                       type="time"
+                       class="form-control" />
+                <span asp-validation-for="CheckOutTime" class="text-danger"></span>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Purpose</label>
+                <textarea asp-for="Purpose"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Purpose of visit"></textarea>
+            </div>
+
+        </div>
+
+        <div class="payment-form-buttons">
+            <button type="submit" class="btn-payment">
+                Save Visitor
+            </button>
+
+            <a asp-action="Index" class="btn-payment-cancel">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

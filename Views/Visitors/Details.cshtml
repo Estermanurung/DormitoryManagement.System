@@ -1,0 +1,72 @@
+﻿
+@model FP_DormitoryManagement.System.Models.Visitor
+
+@{
+    ViewData["Title"] = "Visitor Details";
+}
+
+<div class="payment-form-container">
+    <h2>Visitor Details</h2>
+    <p>Complete information about this visitor.</p>
+
+    <div class="payment-details">
+
+        <div>
+            <span>Visitor ID</span>
+            <strong>#@Model.VisitorsId</strong>
+        </div>
+
+        <div>
+            <span>Visitor Name</span>
+            <strong>@Model.VisitorsName</strong>
+        </div>
+
+        <div>
+            <span>Resident Name</span>
+            <strong>@Model.Resident?.FullName</strong>
+        </div>
+
+        <div>
+            <span>Relationship</span>
+            <strong>@Model.Relationship</strong>
+        </div>
+
+        <div>
+            <span>Phone Number</span>
+            <strong>@Model.PhoneNumber</strong>
+        </div>
+
+        <div>
+            <span>Visit Date</span>
+            <strong>@Model.VisitDate.ToString("dd MMMM yyyy")</strong>
+        </div>
+
+        <div>
+            <span>Check In Time</span>
+            <strong>@Model.CheckInTime.ToString("HH:mm")</strong>
+        </div>
+
+        <div>
+            <span>Check Out Time</span>
+            <strong>@Model.CheckOutTime.ToString("HH:mm")</strong>
+        </div>
+
+        <div class="full-width">
+            <span>Purpose</span>
+            <strong>@(string.IsNullOrWhiteSpace(Model.Purpose) ? "-" : Model.Purpose)</strong>
+        </div>
+
+    </div>
+
+    <div class="payment-form-buttons">
+        <a asp-action="Edit"
+           asp-route-id="@Model.VisitorsId"
+           class="btn-payment">
+            Edit Visitor
+        </a>
+
+        <a asp-action="Index" class="btn-payment-cancel">
+            Back to List
+        </a>
+    </div>
+</div>

@@ -1,0 +1,51 @@
+﻿
+@model FP_DormitoryManagement.System.Models.Payment
+
+@{
+    ViewData["Title"] = "Payment Details";
+}
+
+<div class="payment-form-container">
+    <h2>Payment Details</h2>
+    <p>Complete information about this payment.</p>
+
+    <div class="payment-details">
+        <div>
+            <span>Payment ID</span>
+            <strong>#@Model.PaymentId</strong>
+        </div>
+        <div>
+            <span>Resident Name</span>
+            <strong>@Model.Resident?.FullName</strong>
+        </div>
+        <div>
+            <span>Payment Type</span>
+            <strong>@Model.PaymentType?.TypeName</strong>
+        </div>
+        <div>
+            <span>Payment Date</span>
+            <strong>@Model.PaymentDate.ToString("dd MMMM yyyy")</strong>
+        </div>
+        <div>
+            <span>Amount</span>
+            <strong>Rp @Model.Amount.ToString("N0")</strong>
+        </div>
+        <div>
+            <span>Payment Method</span>
+            <strong>@Model.PaymentMethod</strong>
+        </div>
+        <div>
+            <span>Payment Status</span>
+            <strong>@(Model.PaymentStatus ?? "Pending")</strong>
+        </div>
+        <div class="full-width">
+            <span>Description</span>
+            <strong>@(string.IsNullOrWhiteSpace(Model.Description) ? "-" : Model.Description)</strong>
+        </div>
+    </div>
+
+    <div class="payment-form-buttons">
+        <a asp-action="Edit" asp-route-id="@Model.PaymentId" class="btn-payment">Edit Payment</a>
+        <a asp-action="Index" class="btn-payment-cancel">Back to List</a>
+    </div>
+</div>

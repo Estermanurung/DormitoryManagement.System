@@ -1,0 +1,82 @@
+﻿
+@model FP_DormitoryManagement.System.Models.Payment
+
+@{
+    ViewData["Title"] = "Add Payment";
+}
+
+<div class="payment-form-container">
+    <h2>Add New Payment</h2>
+    <p>Enter the resident payment information below.</p>
+
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="payment-form-grid">
+            <div class="form-group">
+                <label asp-for="ResidentId">Resident</label>
+                <select asp-for="ResidentId" asp-items="ViewBag.ResidentId" class="form-control">
+                    <option value="">-- Select Resident --</option>
+                </select>
+                <span asp-validation-for="ResidentId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="PaymentTypeId">Payment Type</label>
+                <select asp-for="PaymentTypeId" asp-items="ViewBag.PaymentTypeId" class="form-control">
+                    <option value="">-- Select Payment Type --</option>
+                </select>
+                <span asp-validation-for="PaymentTypeId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="PaymentDate">Payment Date</label>
+                <input asp-for="PaymentDate" type="date" class="form-control" />
+                <span asp-validation-for="PaymentDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Amount">Amount (Rp)</label>
+                <input asp-for="Amount" type="number" min="1" step="0.01" class="form-control" placeholder="Enter amount" />
+                <span asp-validation-for="Amount" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="PaymentMethod">Payment Method</label>
+                <select asp-for="PaymentMethod" class="form-control">
+                    <option value="">-- Select Method --</option>
+                    <option value="Cash">Cash</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                    <option value="E-Wallet">E-Wallet</option>
+                </select>
+                <span asp-validation-for="PaymentMethod" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="PaymentStatus">Payment Status</label>
+                <select asp-for="PaymentStatus" class="form-control">
+                    <option value="Pending">Pending</option>
+                    <option value="Paid">Paid</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+                <span asp-validation-for="PaymentStatus" class="text-danger"></span>
+            </div>
+
+            <div class="form-group full-width">
+                <label asp-for="Description">Description</label>
+                <textarea asp-for="Description" class="form-control" rows="4" placeholder="Additional information..."></textarea>
+            </div>
+        </div>
+
+        <div class="payment-form-buttons">
+            <button type="submit" class="btn-payment">Save Payment</button>
+            <a asp-action="Index" class="btn-payment-cancel">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,69 @@
+﻿
+@model FP_DormitoryManagement.System.Models.Room
+
+@{
+    ViewData["Title"] = "Add New Room";
+}
+
+<div class="room-form-page">
+    <div class="room-form-card">
+        <div class="room-form-heading">
+            <span class="section-label">ROOM MANAGEMENT</span>
+            <h1>Add New Room</h1>
+            <p>Tambahkan informasi kamar baru ke dalam sistem asrama.</p>
+        </div>
+
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="room-form-group">
+                <label asp-for="RoomNumber">Room Number</label>
+                <input asp-for="RoomNumber" class="form-control"
+                       placeholder="Contoh: A101" />
+                <span asp-validation-for="RoomNumber" class="text-danger"></span>
+            </div>
+
+            <div class="room-form-group">
+                <label asp-for="RoomTypeId">Room Type</label>
+                <select asp-for="RoomTypeId" asp-items="ViewBag.RoomTypeId"
+                        class="form-select">
+                    <option value="">-- Select Room Type --</option>
+                </select>
+                <span asp-validation-for="RoomTypeId" class="text-danger"></span>
+            </div>
+
+            <div class="room-form-group">
+                <label asp-for="Floor">Floor</label>
+                <input asp-for="Floor" type="number" min="1"
+                       class="form-control" placeholder="Contoh: 1" />
+                <span asp-validation-for="Floor" class="text-danger"></span>
+            </div>
+
+            <div class="room-form-group">
+                <label asp-for="Status">Room Status</label>
+                <select asp-for="Status" class="form-select">
+                    <option value="">-- Select Status --</option>
+                    <option value="Available">Available</option>
+                    <option value="Occupied">Occupied</option>
+                    <option value="Maintenance">Maintenance</option>
+                </select>
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+
+            <div class="room-form-actions">
+                <button type="submit" class="room-submit-btn">
+                    Save Room
+                </button>
+                <a asp-action="Index" class="room-cancel-btn">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

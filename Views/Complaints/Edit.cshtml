@@ -1,0 +1,82 @@
+﻿
+@model FP_DormitoryManagement.System.Models.Complaint
+
+@{
+    ViewData["Title"] = "Edit Complaint";
+}
+
+<div class="payment-form-container">
+    <h2>Edit Complaint</h2>
+    <p>Update complaint information and response.</p>
+
+    <form asp-action="Edit"
+          asp-route-id="@Model.ComplaintId"
+          method="post">
+
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="ComplaintId" />
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="payment-form-grid">
+
+            <div class="form-group">
+                <label>Resident</label>
+                <select asp-for="ResidentId"
+                        asp-items="ViewBag.ResidentId"
+                        class="form-control"></select>
+            </div>
+
+            <div class="form-group">
+                <label>Complaint Date</label>
+                <input asp-for="ComplaintDate"
+                       type="datetime-local"
+                       class="form-control" />
+            </div>
+
+            <div class="form-group full-width">
+                <label>Complaint Title</label>
+                <input asp-for="ComplaintTitle" class="form-control" />
+            </div>
+
+            <div class="form-group full-width">
+                <label>Complaint Description</label>
+                <textarea asp-for="ComplaintDescription"
+                          class="form-control"
+                          rows="5"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Status</label>
+                <select asp-for="Status" class="form-control">
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Admin Response</label>
+                <textarea asp-for="AdminResponse"
+                          class="form-control"
+                          rows="4"></textarea>
+            </div>
+
+        </div>
+
+        <div class="payment-form-buttons">
+            <button type="submit" class="btn-payment">
+                Update Complaint
+            </button>
+
+            <a asp-action="Index" class="btn-payment-cancel">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

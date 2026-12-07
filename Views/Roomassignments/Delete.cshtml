@@ -1,0 +1,73 @@
+﻿
+@model FP_DormitoryManagement.System.Models.Roomassignment
+
+@{
+    ViewData["Title"] = "Delete Assignment";
+}
+
+<div class="assignment-form-page">
+    <div class="assignment-form-card">
+
+        <div class="assignment-form-heading">
+            <span class="section-label">ROOM ASSIGNMENT</span>
+            <h1>Delete Assignment</h1>
+            <p>Konfirmasi penghapusan data penempatan kamar.</p>
+        </div>
+
+        <div class="assignment-delete-warning">
+            <span>⚠️</span>
+            <p>
+                Apakah kamu yakin ingin menghapus data penempatan ini?
+                Tindakan ini tidak dapat dibatalkan.
+            </p>
+        </div>
+
+        <div class="assignment-detail-list">
+
+            <div class="assignment-detail-item">
+                <span>Assignment ID</span>
+                <strong>@Model.AssignmentId</strong>
+            </div>
+
+            <div class="assignment-detail-item">
+                <span>Resident</span>
+                <strong>@Model.Resident?.FullName</strong>
+            </div>
+
+            <div class="assignment-detail-item">
+                <span>Room Number</span>
+                <strong>@Model.Room?.RoomNumber</strong>
+            </div>
+
+            <div class="assignment-detail-item">
+                <span>Check-In Date</span>
+                <strong>@Model.CheckInDate.ToString("dd MMM yyyy")</strong>
+            </div>
+
+            <div class="assignment-detail-item">
+                <span>Status</span>
+                <strong>@Model.Status</strong>
+            </div>
+
+        </div>
+
+        <form asp-action="Delete"
+              asp-route-id="@Model.AssignmentId"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div class="assignment-form-actions">
+                <button type="submit" class="assignment-delete-btn">
+                    Yes, Delete Assignment
+                </button>
+
+                <a asp-action="Index"
+                   class="assignment-cancel-btn">
+                    Cancel
+                </a>
+            </div>
+        </form>
+
+    </div>
+</div>

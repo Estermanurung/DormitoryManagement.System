@@ -1,0 +1,61 @@
+﻿
+@model FP_DormitoryManagement.System.Models.Complaint
+
+@{
+    ViewData["Title"] = "Delete Complaint";
+}
+
+<div class="payment-form-container">
+    <h2>Delete Complaint</h2>
+
+    <div class="alert alert-warning">
+        Are you sure you want to delete this complaint?
+        This action cannot be undone.
+    </div>
+
+    <div class="payment-details">
+
+        <div>
+            <span>Complaint ID</span>
+            <strong>#@Model.ComplaintId</strong>
+        </div>
+
+        <div>
+            <span>Resident</span>
+            <strong>@Model.Resident?.FullName</strong>
+        </div>
+
+        <div>
+            <span>Complaint Date</span>
+            <strong>@(Model.ComplaintDate?.ToString("dd MMM yyyy") ?? "-")</strong>
+        </div>
+
+        <div>
+            <span>Status</span>
+            <strong>@Model.Status</strong>
+        </div>
+
+        <div class="full-width">
+            <span>Complaint Title</span>
+            <strong>@Model.ComplaintTitle</strong>
+        </div>
+
+    </div>
+
+    <form asp-action="Delete"
+          asp-route-id="@Model.ComplaintId"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <div class="payment-form-buttons">
+            <button type="submit" class="btn-payment-delete">
+                Yes, Delete Complaint
+            </button>
+
+            <a asp-action="Index" class="btn-payment-cancel">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>

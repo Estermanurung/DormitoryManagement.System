@@ -1,0 +1,69 @@
+﻿
+@model FP_DormitoryManagement.System.Models.Room
+
+@{
+    ViewData["Title"] = "Room Details";
+}
+
+<div class="room-form-page">
+    <div class="room-form-card">
+        <div class="room-form-heading">
+            <span class="section-label">ROOM INFORMATION</span>
+            <h1>Room Details</h1>
+            <p>Informasi lengkap kamar asrama.</p>
+        </div>
+
+        <div class="room-detail-list">
+            <div class="room-detail-item">
+                <span>Room ID</span>
+                <strong>@Model.RoomId</strong>
+            </div>
+
+            <div class="room-detail-item">
+                <span>Room Number</span>
+                <strong>@Model.RoomNumber</strong>
+            </div>
+
+            <div class="room-detail-item">
+                <span>Room Type</span>
+                <strong>@Model.RoomType?.TypeName</strong>
+            </div>
+
+            <div class="room-detail-item">
+                <span>Floor</span>
+                <strong>Floor @Model.Floor</strong>
+            </div>
+
+            <div class="room-detail-item">
+                <span>Capacity</span>
+                <strong>@Model.RoomType?.Capacity Persons</strong>
+            </div>
+
+            <div class="room-detail-item">
+                <span>Monthly Price</span>
+                <strong>@Model.RoomType?.MonthlyPrice.ToString("C")</strong>
+            </div>
+
+            <div class="room-detail-item">
+                <span>Status</span>
+                <strong>@(Model.Status ?? "Not Set")</strong>
+            </div>
+
+            <div class="room-detail-item">
+                <span>Description</span>
+                <strong>@(Model.RoomType?.Description ?? "-")</strong>
+            </div>
+        </div>
+
+        <div class="room-form-actions">
+            <a asp-action="Edit" asp-route-id="@Model.RoomId"
+               class="room-submit-btn">
+                Edit Room
+            </a>
+
+            <a asp-action="Index" class="room-cancel-btn">
+                Back to Rooms
+            </a>
+        </div>
+    </div>
+</div>

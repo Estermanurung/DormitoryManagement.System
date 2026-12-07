@@ -1,0 +1,53 @@
+@model FP_DormitoryManagement.System.Models.Resident
+
+@{
+    ViewData["Title"] = "Delete Resident";
+}
+
+<div class="crud-page">
+    <div class="crud-card">
+        <div class="crud-header">
+            <h1>Delete Resident</h1>
+            <p>Konfirmasi penghapusan data penghuni</p>
+        </div>
+
+        <div class="crud-body">
+            <div class="alert alert-warning">
+                Apakah kamu yakin ingin menghapus data penghuni ini?
+            </div>
+
+            <dl class="row crud-details">
+                <dt class="col-sm-3">Full Name</dt>
+                <dd class="col-sm-9">@Model.FullName</dd>
+
+                <dt class="col-sm-3">Student ID</dt>
+                <dd class="col-sm-9">@Model.StudentId</dd>
+
+                <dt class="col-sm-3">Gender</dt>
+                <dd class="col-sm-9">@Model.Gender</dd>
+
+                <dt class="col-sm-3">Phone Number</dt>
+                <dd class="col-sm-9">@Model.PhoneNumber</dd>
+
+                <dt class="col-sm-3">Email</dt>
+                <dd class="col-sm-9">@Model.Email</dd>
+
+                <dt class="col-sm-3">Address</dt>
+                <dd class="col-sm-9">@Model.Address</dd>
+
+                <dt class="col-sm-3">Join Date</dt>
+                <dd class="col-sm-9">@Model.JoinDate.ToString("dd MMMM yyyy")</dd>
+
+                <dt class="col-sm-3">Status</dt>
+                <dd class="col-sm-9">@Model.Status</dd>
+            </dl>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="ResidentId" />
+
+                <button type="submit" class="btn btn-danger">Yes, Delete Resident</button>
+                <a asp-action="Index" class="btn btn-green-light ms-2">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,76 @@
+﻿
+@model FP_DormitoryManagement.System.Models.Payment
+
+@{
+    ViewData["Title"] = "Edit Payment";
+}
+
+<div class="payment-form-container">
+    <h2>Edit Payment</h2>
+    <p>Update payment information.</p>
+
+    <form asp-action="Edit" asp-route-id="@Model.PaymentId" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="PaymentId" />
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="payment-form-grid">
+            <div class="form-group">
+                <label>Resident</label>
+                <select asp-for="ResidentId" asp-items="ViewBag.ResidentId" class="form-control"></select>
+                <span asp-validation-for="ResidentId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Payment Type</label>
+                <select asp-for="PaymentTypeId" asp-items="ViewBag.PaymentTypeId" class="form-control"></select>
+                <span asp-validation-for="PaymentTypeId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Payment Date</label>
+                <input asp-for="PaymentDate" type="date" class="form-control" />
+                <span asp-validation-for="PaymentDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Amount (Rp)</label>
+                <input asp-for="Amount" type="number" min="1" step="0.01" class="form-control" />
+                <span asp-validation-for="Amount" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Payment Method</label>
+                <select asp-for="PaymentMethod" class="form-control">
+                    <option value="Cash">Cash</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                    <option value="E-Wallet">E-Wallet</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Payment Status</label>
+                <select asp-for="PaymentStatus" class="form-control">
+                    <option value="Pending">Pending</option>
+                    <option value="Paid">Paid</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Description</label>
+                <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+            </div>
+        </div>
+
+        <div class="payment-form-buttons">
+            <button type="submit" class="btn-payment">Update Payment</button>
+            <a asp-action="Index" class="btn-payment-cancel">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

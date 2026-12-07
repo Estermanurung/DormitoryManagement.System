@@ -1,0 +1,80 @@
+﻿
+@model FP_DormitoryManagement.System.Models.Roomassignment
+
+@{
+    ViewData["Title"] = "Assignment Details";
+}
+
+<div class="assignment-form-page">
+    <div class="assignment-form-card">
+
+        <div class="assignment-form-heading">
+            <span class="section-label">ROOM ASSIGNMENT</span>
+            <h1>Assignment Details</h1>
+            <p>Informasi lengkap penempatan kamar penghuni.</p>
+        </div>
+
+        <div class="assignment-detail-list">
+
+            <div class="assignment-detail-item">
+                <span>Assignment ID</span>
+                <strong>@Model.AssignmentId</strong>
+            </div>
+
+            <div class="assignment-detail-item">
+                <span>Resident Name</span>
+                <strong>@Model.Resident?.FullName</strong>
+            </div>
+
+            <div class="assignment-detail-item">
+                <span>Student ID</span>
+                <strong>@Model.Resident?.StudentId</strong>
+            </div>
+
+            <div class="assignment-detail-item">
+                <span>Room Number</span>
+                <strong>@Model.Room?.RoomNumber</strong>
+            </div>
+
+            <div class="assignment-detail-item">
+                <span>Room Type</span>
+                <strong>@Model.Room?.RoomType?.TypeName</strong>
+            </div>
+
+            <div class="assignment-detail-item">
+                <span>Floor</span>
+                <strong>@Model.Room?.Floor</strong>
+            </div>
+
+            <div class="assignment-detail-item">
+                <span>Check-In Date</span>
+                <strong>@Model.CheckInDate.ToString("dd MMMM yyyy")</strong>
+            </div>
+
+            <div class="assignment-detail-item">
+                <span>Check-Out Date</span>
+                <strong>@Model.CheckOutDate</strong>
+            </div>
+
+            <div class="assignment-detail-item">
+                <span>Status</span>
+                <strong>@(Model.Status ?? "Not Set")</strong>
+            </div>
+
+        </div>
+
+        <div class="assignment-form-actions">
+            <a asp-action="Edit"
+               asp-route-id="@Model.AssignmentId"
+               class="assignment-submit-btn">
+                Edit Assignment
+            </a>
+
+            <a asp-action="Index"
+               class="assignment-cancel-btn">
+                Back to Assignments
+            </a>
+        </div>
+
+    </div>
+</div>

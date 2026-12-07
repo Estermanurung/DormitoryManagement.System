@@ -1,0 +1,56 @@
+﻿
+@model FP_DormitoryManagement.System.Models.Payment
+
+@{
+    ViewData["Title"] = "Delete Payment";
+}
+
+<div class="payment-form-container">
+    <h2>Delete Payment</h2>
+
+    <div class="alert alert-warning">
+        Are you sure you want to delete this payment?
+        This action cannot be undone.
+    </div>
+
+    <div class="payment-details">
+        <div>
+            <span>Payment ID</span>
+            <strong>#@Model.PaymentId</strong>
+        </div>
+        <div>
+            <span>Resident</span>
+            <strong>@Model.Resident?.FullName</strong>
+        </div>
+        <div>
+            <span>Payment Type</span>
+            <strong>@Model.PaymentType?.TypeName</strong>
+        </div>
+        <div>
+            <span>Date</span>
+            <strong>@Model.PaymentDate.ToString("dd MMM yyyy")</strong>
+        </div>
+        <div>
+            <span>Amount</span>
+            <strong>Rp @Model.Amount.ToString("N0")</strong>
+        </div>
+        <div>
+            <span>Status</span>
+            <strong>@(Model.PaymentStatus ?? "Pending")</strong>
+        </div>
+    </div>
+
+    <form asp-action="Delete" asp-route-id="@Model.PaymentId" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="payment-form-buttons">
+            <button type="submit" class="btn-payment-delete">
+                Yes, Delete Payment
+            </button>
+
+            <a asp-action="Index" class="btn-payment-cancel">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>

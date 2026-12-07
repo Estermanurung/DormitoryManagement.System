@@ -1,0 +1,66 @@
+﻿
+@model FP_DormitoryManagement.System.Models.Visitor
+
+@{
+    ViewData["Title"] = "Delete Visitor";
+}
+
+<div class="payment-form-container">
+    <h2>Delete Visitor</h2>
+
+    <div class="alert alert-warning">
+        Are you sure you want to delete this visitor record?
+        This action cannot be undone.
+    </div>
+
+    <div class="payment-details">
+
+        <div>
+            <span>Visitor ID</span>
+            <strong>#@Model.VisitorsId</strong>
+        </div>
+
+        <div>
+            <span>Visitor Name</span>
+            <strong>@Model.VisitorsName</strong>
+        </div>
+
+        <div>
+            <span>Resident</span>
+            <strong>@Model.Resident?.FullName</strong>
+        </div>
+
+        <div>
+            <span>Visit Date</span>
+            <strong>@Model.VisitDate.ToString("dd MMM yyyy")</strong>
+        </div>
+
+        <div>
+            <span>Check In</span>
+            <strong>@Model.CheckInTime.ToString("HH:mm")</strong>
+        </div>
+
+        <div>
+            <span>Check Out</span>
+            <strong>@Model.CheckOutTime.ToString("HH:mm")</strong>
+        </div>
+
+    </div>
+
+    <form asp-action="Delete"
+          asp-route-id="@Model.VisitorsId"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <div class="payment-form-buttons">
+            <button type="submit" class="btn-payment-delete">
+                Yes, Delete Visitor
+            </button>
+
+            <a asp-action="Index" class="btn-payment-cancel">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,136 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    .home-page {
+        background: #ffffff;
+        color: #222222;
+        padding: 30px;
+        min-height: 100vh;
+    }
+
+    .home-page h1 {
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .home-page .home-description {
+        color: #666666;
+        margin-bottom: 30px;
+    }
+
+    .home-page .menu-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 18px;
+    }
+
+    .home-page .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    .home-page .menu-card {
+        display: block;
+        padding: 20px;
+        border: 1px solid #dddddd;
+        border-radius: 6px;
+        text-decoration: none;
+        color: #222222;
+        background: #ffffff;
+        transition: background 0.2s;
+    }
+
+    .home-page .menu-card:hover {
+        background: #f8f8f8;
+        color: #222222;
+    }
+
+    .home-page .menu-card h3 {
+        font-size: 17px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .home-page .menu-card p {
+        font-size: 14px;
+        color: #666666;
+        margin-bottom: 0;
+    }
+
+    @@media (max-width: 768px) {
+        .home-page .menu-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @@media (max-width: 500px) {
+        .home-page {
+            padding: 20px;
+        }
+
+        .home-page .menu-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<section class="home-page">
+
+    <h1>Dormitory Management System</h1>
+    <p class="home-description">
+        Manage dormitory data.
+    </p>
+
+    <h2 class="menu-title">Management Menu</h2>
+
+    <div class="menu-grid">
+
+        <a asp-controller="Residents"
+           asp-action="Index"
+           class="menu-card">
+            <h3>Residents</h3>
+            <p>Manage resident data.</p>
+        </a>
+
+        <a asp-controller="Rooms"
+           asp-action="Index"
+           class="menu-card">
+            <h3>Rooms</h3>
+            <p>Manage room data.</p>
+        </a>
+
+        <a asp-controller="Roomassignments"
+           asp-action="Index"
+           class="menu-card">
+            <h3>Room Assignments</h3>
+            <p>Manage room assignments.</p>
+        </a>
+
+        <a asp-controller="Payments"
+           asp-action="Index"
+           class="menu-card">
+            <h3>Payments</h3>
+            <p>Manage payments.</p>
+        </a>
+
+        <a asp-controller="Complaints"
+           asp-action="Index"
+           class="menu-card">
+            <h3>Complaints</h3>
+            <p>Manage complaints.</p>
+        </a>
+
+        <a asp-controller="Visitors"
+           asp-action="Index"
+           class="menu-card">
+            <h3>Visitors</h3>
+            <p>Manage visitor data.</p>
+        </a>
+
+    </div>
+
+</section>

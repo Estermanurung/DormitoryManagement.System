@@ -1,0 +1,114 @@
+﻿
+@model IEnumerable<FP_DormitoryManagement.System.Models.Complaint>
+
+@{
+    ViewData["Title"] = "Complaints Management";
+}
+
+<div class="payment-page">
+    <div class="payment-header">
+        <div>
+            <h2>Complaints Management</h2>
+            <p>Manage resident complaints and feedback</p>
+        </div>
+
+        <a asp-action="Create" class="btn-payment">
+            + Add Complaint
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <div class="payment-summary">
+        <div class="summary-card">
+            <span>Total Complaints</span>
+            <h3>@Model.Count()</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Pending</span>
+            <h3>@Model.Count(c => c.Status == "Pending")</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>In Progress</span>
+            <h3>@Model.Count(c => c.Status == "In Progress")</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Resolved</span>
+            <h3>@Model.Count(c => c.Status == "Resolved")</h3>
+        </div>
+    </div>
+
+    <div class="payment-table-card">
+        <h4>Complaint Records</h4>
+
+        <div class="table-responsive">
+            <table class="table payment-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Resident</th>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>#@item.ComplaintId</td>
+                            <td>@item.Resident?.FullName</td>
+                            <td>@item.ComplaintTitle</td>
+                            <td>
+                                @(item.ComplaintDescription.Length > 45
+                                    ? item.ComplaintDescription.Substring(0, 45) + "..."
+                                    : item.ComplaintDescription)
+                            </td>
+                            <td>@(item.ComplaintDate?.ToString("dd MMM yyyy") ?? "-")</td>
+                            <td>
+                                <span class="payment-status">
+                                    @(item.Status ?? "Pending")
+                                </span>
+                            </td>
+                            <td>
+                                <div class="payment-actions">
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.ComplaintId"
+                                       class="action-view">View</a>
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.ComplaintId"
+                                       class="action-edit">Edit</a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.ComplaintId"
+                                       class="action-delete">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center">
+                                No complaint records found.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

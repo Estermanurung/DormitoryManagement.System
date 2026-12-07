@@ -1,0 +1,113 @@
+﻿
+@model IEnumerable<FP_DormitoryManagement.System.Models.Room>
+
+@{
+    ViewData["Title"] = "Room Management";
+}
+
+<div class="room-page">
+
+    <div class="room-header">
+        <div>
+            <span class="section-label">DORMITORY MANAGEMENT</span>
+            <h1>Room Management</h1>
+            <p>Kelola informasi dan ketersediaan kamar asrama.</p>
+        </div>
+
+        <a asp-action="Create" class="room-add-btn">
+            + Add New Room
+        </a>
+    </div>
+
+    <div class="room-summary">
+        <div class="room-summary-card">
+            <span></span>
+            <div>
+                <p>Total Rooms</p>
+                <h2>@Model.Count()</h2>
+            </div>
+        </div>
+
+        <div class="room-summary-card">
+            <span></span>
+            <div>
+                <p>Available</p>
+                <h2>@Model.Count(r => r.Status == "Available")</h2>
+            </div>
+        </div>
+
+        <div class="room-summary-card">
+            <span></span>
+            <div>
+                <p>Occupied</p>
+                <h2>@Model.Count(r => r.Status == "Occupied")</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="room-table-container">
+
+        <div class="room-table-heading">
+            <h3>Room List</h3>
+            <span>Daftar seluruh kamar asrama</span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table room-table">
+                <thead>
+                    <tr>
+                        <th>Room Number</th>
+                        <th>Room Type</th>
+                        <th>Floor</th>
+                        <th>Capacity</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        @foreach (var room in Model)
+                        {
+                            <tr>
+                                <td><strong>@room.RoomNumber</strong></td>
+                                <td>@room.RoomType?.TypeName</td>
+                                <td>Floor @room.Floor</td>
+                                <td>@room.RoomType?.Capacity Persons</td>
+                                <td>
+                                    <span class="room-status">
+                                        @(room.Status ?? "Not Set")
+                                    </span>
+                                </td>
+                                <td class="room-actions">
+                                    <a asp-action="Details"
+                                       asp-route-id="@room.RoomId"
+                                       class="action-view">View</a>
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@room.RoomId"
+                                       class="action-edit">Edit</a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@room.RoomId"
+                                       class="action-delete">Delete</a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                Belum ada data kamar.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,53 @@
+﻿@model FP_DormitoryManagement.System.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Admin Login";
+}
+
+<div class="crud-page">
+    <div class="crud-card">
+        <div class="crud-header">
+            <h1>Admin Login</h1>
+            <p>Masuk untuk mengelola Dormitory Management System</p>
+        </div>
+
+        <div class="crud-body">
+            <form asp-controller="Account"
+                  asp-action="Login"
+                  method="post">
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3"></div>
+
+                <input type="hidden" name="returnUrl"
+                       value="@ViewBag.ReturnUrl" />
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Email</label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">
+                        Password
+                    </label>
+                    <input asp-for="Password" class="form-control" />
+                    <span asp-validation-for="Password"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-green">
+                    Login
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

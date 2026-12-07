@@ -1,0 +1,109 @@
+﻿
+@model IEnumerable<FP_DormitoryManagement.System.Models.Visitor>
+
+@{
+    ViewData["Title"] = "Visitors Management";
+}
+
+<div class="payment-page">
+    <div class="payment-header">
+        <div>
+            <h2>Visitors Management</h2>
+            <p>Manage dormitory visitors and visit records</p>
+        </div>
+
+        <a asp-action="Create" class="btn-payment">
+            + Add New Visitor
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <div class="payment-summary">
+        <div class="summary-card">
+            <span>Total Visitors</span>
+            <h3>@Model.Count()</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Today's Visits</span>
+            <h3>@Model.Count(v => v.VisitDate == DateOnly.FromDateTime(DateTime.Today))</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Checked In</span>
+            <h3>@Model.Count(v => v.CheckOutTime == v.CheckInTime)</h3>
+        </div>
+
+        <div class="summary-card">
+            <span>Residents Visited</span>
+            <h3>@Model.Select(v => v.ResidentId).Distinct().Count()</h3>
+        </div>
+    </div>
+
+    <div class="payment-table-card">
+        <h4>Visitor Records</h4>
+
+        <div class="table-responsive">
+            <table class="table payment-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Visitor Name</th>
+                        <th>Resident</th>
+                        <th>Relationship</th>
+                        <th>Visit Date</th>
+                        <th>Check In</th>
+                        <th>Check Out</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>#@item.VisitorsId</td>
+                            <td>@item.VisitorsName</td>
+                            <td>@item.Resident?.FullName</td>
+                            <td>@item.Relationship</td>
+                            <td>@item.VisitDate.ToString("dd MMM yyyy")</td>
+                            <td>@item.CheckInTime.ToString("HH:mm")</td>
+                            <td>@item.CheckOutTime.ToString("HH:mm")</td>
+
+                            <td>
+                                <div class="payment-actions">
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.VisitorsId"
+                                       class="action-view">View</a>
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.VisitorsId"
+                                       class="action-edit">Edit</a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.VisitorsId"
+                                       class="action-delete">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center">
+                                No visitor records found.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

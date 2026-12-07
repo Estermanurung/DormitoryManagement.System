@@ -1,0 +1,62 @@
+﻿
+@model FP_DormitoryManagement.System.Models.Complaint
+
+@{
+    ViewData["Title"] = "Complaint Details";
+}
+
+<div class="payment-form-container">
+    <h2>Complaint Details</h2>
+    <p>Complete information about this complaint.</p>
+
+    <div class="payment-details">
+
+        <div>
+            <span>Complaint ID</span>
+            <strong>#@Model.ComplaintId</strong>
+        </div>
+
+        <div>
+            <span>Resident Name</span>
+            <strong>@Model.Resident?.FullName</strong>
+        </div>
+
+        <div>
+            <span>Complaint Date</span>
+            <strong>@(Model.ComplaintDate?.ToString("dd MMMM yyyy HH:mm") ?? "-")</strong>
+        </div>
+
+        <div>
+            <span>Status</span>
+            <strong>@(Model.Status ?? "Pending")</strong>
+        </div>
+
+        <div class="full-width">
+            <span>Complaint Title</span>
+            <strong>@Model.ComplaintTitle</strong>
+        </div>
+
+        <div class="full-width">
+            <span>Complaint Description</span>
+            <strong>@Model.ComplaintDescription</strong>
+        </div>
+
+        <div class="full-width">
+            <span>Admin Response</span>
+            <strong>@(string.IsNullOrWhiteSpace(Model.AdminResponse) ? "No response yet" : Model.AdminResponse)</strong>
+        </div>
+
+    </div>
+
+    <div class="payment-form-buttons">
+        <a asp-action="Edit"
+           asp-route-id="@Model.ComplaintId"
+           class="btn-payment">
+            Edit Complaint
+        </a>
+
+        <a asp-action="Index" class="btn-payment-cancel">
+            Back to List
+        </a>
+    </div>
+</div>

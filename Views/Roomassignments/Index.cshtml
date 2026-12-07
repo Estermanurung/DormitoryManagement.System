@@ -1,0 +1,118 @@
+﻿
+@model IEnumerable<FP_DormitoryManagement.System.Models.Roomassignment>
+
+@{
+    ViewData["Title"] = "Room Assignment Management";
+}
+
+<div class="assignment-page">
+
+    <div class="assignment-header">
+        <div>
+            <span class="section-label">DORMITORY MANAGEMENT</span>
+            <h1>Room Assignment</h1>
+            <p>Kelola penempatan kamar untuk seluruh penghuni asrama.</p>
+        </div>
+
+        <a asp-action="Create" class="assignment-add-btn">
+            + New Assignment
+        </a>
+    </div>
+
+    <div class="assignment-summary">
+        <div class="assignment-summary-card">
+            <span></span>
+            <div>
+                <p>Total Assignments</p>
+                <h2>@Model.Count()</h2>
+            </div>
+        </div>
+
+        <div class="assignment-summary-card">
+            <span></span>
+            <div>
+                <p>Active</p>
+                <h2>@Model.Count(a => a.Status == "Active")</h2>
+            </div>
+        </div>
+
+        <div class="assignment-summary-card">
+            <span></span>
+            <div>
+                <p>Completed</p>
+                <h2>@Model.Count(a => a.Status == "Completed")</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="assignment-table-container">
+
+        <div class="assignment-table-heading">
+            <h3>Assignment List</h3>
+            <p>Daftar penempatan kamar penghuni.</p>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table assignment-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Resident</th>
+                        <th>Room Number</th>
+                        <th>Room Type</th>
+                        <th>Check-In</th>
+                        <th>Check-Out</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.AssignmentId</td>
+                                <td>
+                                    <strong>@item.Resident?.FullName</strong>
+                                </td>
+                                <td>@item.Room?.RoomNumber</td>
+                                <td>@item.Room?.RoomType?.TypeName</td>
+                                <td>@item.CheckInDate.ToString("dd MMM yyyy")</td>
+                                <td>@item.CheckOutDate</td>
+                                <td>
+                                    <span class="assignment-status">
+                                        @(item.Status ?? "Not Set")
+                                    </span>
+                                </td>
+                                <td class="assignment-actions">
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.AssignmentId"
+                                       class="assignment-view">View</a>
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.AssignmentId"
+                                       class="assignment-edit">Edit</a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.AssignmentId"
+                                       class="assignment-delete">Delete</a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center">
+                                Belum ada data Room Assignment.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
